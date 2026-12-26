@@ -6,83 +6,197 @@
   <title>Richard Goldman — Georgia Tech</title>
   <meta name="description" content="Richard Goldman, first-year machine learning PhD student at Georgia Tech’s ACDS Lab. Research on machine learning and human activity recognition with wearable sensors.">
   <style>
-    * { box-sizing: border-box }
-    body {
-      margin: 0;
-      background: #fff;
-      color: #232722;
-      font: 17px/1.6 system-ui, sans-serif;
+    :root { --ink:#142e2b; --green:#00644f; --muted:#506460; --rule:#ccdcd6 }
+    * { box-sizing:border-box }
+    body { margin:0; background:white; color:var(--ink); font:17px/1.65 system-ui,sans-serif }
+    .wrap { width:min(1040px,89%); margin:auto }
+    a,summary { color:var(--green); text-underline-offset:4px; text-decoration-thickness:1px }
+    a:hover,summary:hover { color:#99471c; text-decoration:underline }
+    :focus-visible { outline:2px solid #b76c27; outline-offset:4px }
+    h1,h2,h3,p,figure { margin:0 }
+    h1,h2,h3,.mark { font:normal 2rem/1.15 Georgia,serif; letter-spacing:-.025em }
+    h1 { font-size:clamp(2rem,3.7vw,2.375rem) }
+    h2 { font-size:1.95rem }
+    h3 { font-size:1.65rem; line-height:1.22; text-wrap:pretty }
+    .bar,nav,.links,.section-head,footer { display:flex; align-items:center }
+    .bar,.section-head,footer { justify-content:space-between }
+    .bar { padding:21px 0; border-bottom:1px solid var(--rule) }
+    .mark { font-size:1.85rem; letter-spacing:-.085em; color:var(--ink) }
+    .mark::after { content:"."; color:#b86c27 }
+    nav,.links,summary,footer { font-size:.93rem; font-weight:550 }
+    nav { gap:clamp(18px,3vw,40px) }
+    nav a,.mark,h3 a { color:inherit; text-decoration:none }
+    .intro { display:grid; grid-template-columns:58% 42%; align-items:center; padding:60px 0 }
+    .label { font:600 .76rem/1.5 system-ui,sans-serif; color:var(--green); letter-spacing:.12em; text-transform:uppercase }
+    .intro .label { margin-bottom:12px }
+    .bio { max-width:55ch; margin:18px 0 24px }
+    .links { flex-wrap:wrap; gap:12px 24px }
+    .links a,summary { display:inline-flex; align-items:center; gap:7px; text-decoration:none }
+    .links a:hover { text-decoration:underline }
+    .links svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+    .portrait { display:grid; place-items:center; position:relative; isolation:isolate }
+    .portrait img { width:min(68%,245px); height:auto; border-radius:3px }
+    .wave { position:absolute; width:100%; height:100%; z-index:-1; color:#77ae9e }
+    section { padding:42px 0 54px }
+    #papers { background:#f2f7f5; border-block:1px solid #dfebe6 }
+    .section-head { border-bottom:1px solid var(--rule); padding-bottom:17px; margin-bottom:30px }
+    .section-head a,figcaption { font-size:.86rem }
+    article { display:grid; grid-template-columns:54% 41%; justify-content:space-between; align-items:start }
+    article > * { min-width:0 }
+    article .label { margin-bottom:10px }
+    .authors,figcaption { color:var(--muted) }
+    .authors { font-size:.94rem; margin:14px 0 18px }
+    .authors strong { color:var(--ink) }
+    .paper-links { border-top:1px solid var(--rule); padding-top:16px; margin-top:20px }
+    .paper-links a::after { content:""; width:7px; height:7px; border-top:1.5px solid; border-right:1.5px solid; background:linear-gradient(135deg,transparent 43%,currentColor 44% 56%,transparent 57%) }
+    summary { cursor:pointer; list-style:none }
+    summary::-webkit-details-marker { display:none }
+    summary::after { content:"+" }
+    details[open] summary::after { content:"−" }
+    details[open] { flex:1 0 100%; min-width:0 }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.84rem/1.6 monospace; user-select:all }
+    figure { align-self:center }
+    figure a { display:block; padding:7% 4%; background:white; border:1px solid var(--rule) }
+    figure img { width:100%; height:auto; display:block }
+    figcaption { margin-top:12px; line-height:1.55 }
+    figcaption b { color:var(--green) }
+    .project { grid-template-columns:36% 59% }
+    .project a { display:inline-block; margin-top:14px; font-size:.94rem }
+    .project p+p { margin-top:12px }
+    footer { border-top:1px solid var(--rule); padding:26px 0 40px; color:var(--muted); gap:12px; flex-wrap:wrap }
+    @media(max-width:800px) {
+      article,.project { grid-template-columns:1fr; gap:24px }
+      figure { max-width:550px }
+      .intro { padding:40px 0 }
     }
-    main { width: min(850px, 89%); margin: clamp(32px, 7vw, 84px) auto }
-    header, article { display: grid; grid-template-columns: 23% 1fr; gap: 5% }
-    header { align-items: center }
-    header img { width: 100%; height: auto; border-radius: 3px }
-    h1, h3 { font: normal 1.6rem/1.18 Georgia, serif; margin: 0; text-wrap: pretty }
-    h1 { font-size: clamp(2.45rem, 6vw, 3.8rem); letter-spacing: -.045em }
-    h2 {
-      font-size: .82rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #245846;
-      border-bottom: 1px solid #a7b8af;
-      padding-bottom: .65rem;
-      margin: 3.2rem 0 1.6rem;
+    @media(max-width:660px) {
+      body { font-size:16px }
+      .bar { padding:15px 0 }
+      nav { gap:14px; font-size:.83rem }
+      .mark { font-size:1.5rem }
+      .intro { grid-template-columns:64% 36%; padding:32px 0 38px }
+      .intro > div:first-child { display:contents }
+      .portrait { grid-column:2; grid-row:1 / 3 }
+      .portrait img { width:83% }
+      .intro .label { align-self:end; font-size:.65rem; margin:0 0 5px }
+      h1 { align-self:start; font-size:clamp(1.65rem,6.7vw,2rem) }
+      .bio,.intro .links { grid-column:1/-1 }
+      .links { gap:12px 17px; font-size:.87rem }
+      .links svg { width:16px }
+      section { padding:32px 0 }
+      .section-head { margin-bottom:22px; flex-wrap:wrap; gap:8px }
+      h2 { font-size:1.65rem }
+      h3 { font-size:1.42rem }
+      footer { font-size:.8rem }
     }
-    p { margin: .85rem 0 }
-    a, summary { color: #205741; text-underline-offset: .2em; text-decoration-thickness: 1px }
-    a:hover, summary:hover { color: #953b1b }
-    :focus-visible { outline: 2px solid #953b1b; outline-offset: 4px }
-    h3 a { color: inherit; text-decoration: none }
-    h3 a:hover { text-decoration: underline }
-    nav, .resources { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; font-weight: 550 }
-    nav, aside, .resources, .authors { font-size: .94rem }
-    aside { color: #505c55; padding-top: .2rem }
-    aside strong { display: block; color: #242e28 }
-    article > div { min-width: 0 }
-    figure { margin: 1.3rem 0 }
-    figure img { display: block; width: 100%; height: auto }
-    summary { cursor: pointer; width: fit-content }
-    details[open] { flex-basis: 100%; min-width: 0 }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.6 monospace; user-select: all }
-    @media (max-width: 680px) {
-      body { font-size: 16px }
-      header { grid-template-columns: 84px 1fr; gap: 1rem }
-      header > div { display: contents }
-      header p, nav { grid-column: 1 / -1; margin: 0 }
-      h1 { font-size: clamp(2rem, 8vw, 2.6rem) }
-      h2 { margin: 2.4rem 0 1rem }
-      article { display: block }
-      aside { margin-bottom: .65rem }
-      aside strong { display: inline; margin-right: .6rem }
-      h3 { font-size: 1.4rem }
+
+    #interests { padding-top:0 }
+    .topics { display:grid; grid-template-columns:repeat(3,1fr); gap:4% }
+    .topics svg { width:74px; margin-bottom:12px }
+    .topics h3 { font-size:1.34rem; margin-bottom:10px }
+    .topics p { font-size:.96rem; color:var(--muted) }
+    @media(max-width:800px) {
+      .topics { grid-template-columns:1fr; gap:25px }
+      .topics svg { width:54px; float:left }
+      .topics h3,.topics p { margin-left:72px }
     }
+    @media(max-width:520px) {
+      .intro .links { display:grid; grid-template-columns:auto auto; justify-content:start; gap:12px 26px }
+    }
+    @media(max-width:450px) { nav a:last-child { display:none } }
   </style>
 </head>
-<body>
+<body id="top">
+<header class="wrap bar">
+  <a class="mark" href="#top" aria-label="Richard Goldman home">RG</a>
+  <nav aria-label="Sections">
+    <a href="#interests">Interests</a>
+    <a href="#papers">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 <main>
-  <header id="contact">
-    <img src="images/profile.jpg" width="2046" height="2362" alt="Richard Goldman">
+  <div class="wrap intro">
     <div>
+      <p class="label">Machine Learning · Georgia Tech</p>
       <h1>Richard Goldman</h1>
-      <p>I’m a first-year PhD student in machine learning at Georgia Tech and a member of the
-        Autonomous Control and Decision Systems (<a href="https://sites.gatech.edu/acds/">ACDS</a>) Lab.
-        I’m interested in building machine learning models that people can understand and rely on in high-stakes settings.</p>
-      <nav aria-label="Contact and profiles">
-        <a href="mailto:rgoldman8@gatech.edu">Email</a>
-        <a href="https://scholar.google.com/citations?user=RSKYm-MAAAAJ&amp;hl=en">Google Scholar</a>
-        <a href="https://github.com/rgold5950/">GitHub</a>
-      </nav>
+      <p class="bio">I’m a first-year PhD student in machine learning at Georgia Tech and a member of the Autonomous Control and Decision Systems (<a href="https://sites.gatech.edu/acds/">ACDS</a>) Lab. I’m interested in large-scale optimization and machine learning problems, as well as stochastic optimal control.</p>
+      <div class="links" aria-label="Contact and profiles">
+        <a href="mailto:rgoldman8@gatech.edu"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+        <a href="https://scholar.google.com/citations?user=RSKYm-MAAAAJ&amp;hl=en"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6zM6 12v6q6 5 12 0v-6M22 10v7"/></svg>Google Scholar</a>
+        <a href="https://github.com/rgold5950/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4q-7 1-7-7 0-3 2-5L4 2l5 2h6l5-2v4q2 2 2 5 0 8-7 7v4M9 20q-5 2-7-2"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/richard-goldman-a61b0410b"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.2M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
+      </div>
     </div>
-  </header>
+    <div class="portrait">
+      <svg class="wave" aria-hidden="true" viewBox="0 0 440 280" preserveAspectRatio="none" stroke="currentColor" fill="none" stroke-width=".9">
+        <defs><path id="signal" d="M0 130 C50 130 49 25 101 25 S260 250 330 250 S385 140 440 140"/></defs>
+        <use href="#signal" transform="translate(0 0) scale(1 1)"/>
+        <use href="#signal" transform="translate(0 4.2) scale(1 0.963)"/>
+        <use href="#signal" transform="translate(0 8.4) scale(1 0.926)"/>
+        <use href="#signal" transform="translate(0 12.600000000000001) scale(1 0.889)"/>
+        <use href="#signal" transform="translate(0 16.8) scale(1 0.852)"/>
+        <use href="#signal" transform="translate(0 21) scale(1 0.815)"/>
+        <use href="#signal" transform="translate(0 25.200000000000003) scale(1 0.778)"/>
+        <use href="#signal" transform="translate(0 29.400000000000002) scale(1 0.741)"/>
+        <use href="#signal" transform="translate(0 33.6) scale(1 0.704)"/>
+        <use href="#signal" transform="translate(0 37.800000000000004) scale(1 0.667)"/>
+        <use href="#signal" transform="translate(0 42) scale(1 0.63)"/>
+        <use href="#signal" transform="translate(0 46.2) scale(1 0.593)"/>
+        <use href="#signal" transform="translate(0 50.400000000000006) scale(1 0.556)"/>
+        <use href="#signal" transform="translate(0 54.6) scale(1 0.519)"/>
+        <use href="#signal" transform="translate(0 58.800000000000004) scale(1 0.482)"/>
+        <use href="#signal" transform="translate(0 63) scale(1 0.44500000000000006)"/>
+        <use href="#signal" transform="translate(0 67.2) scale(1 0.40800000000000003)"/>
+        <use href="#signal" transform="translate(0 71.4) scale(1 0.371)"/>
+        <use href="#signal" transform="translate(0 75.60000000000001) scale(1 0.3340000000000001)"/>
+        <use href="#signal" transform="translate(0 79.8) scale(1 0.29700000000000004)"/>
+        <use href="#signal" transform="translate(0 84) scale(1 0.26)"/>
+        <use href="#signal" transform="translate(0 88.2) scale(1 0.2230000000000001)"/>
+        <use href="#signal" transform="translate(0 92.4) scale(1 0.18600000000000005)"/>
+        <use href="#signal" transform="translate(0 96.60000000000001) scale(1 0.14900000000000002)"/>
+        <use href="#signal" transform="translate(0 100.80000000000001) scale(1 0.1120000000000001)"/>
+      </svg>
+      <img src="images/profile.jpg" width="2046" height="2362" alt="Richard Goldman">
+    </div>
+  </div>
+
+  <section id="interests" class="wrap">
+    <div class="section-head"><h2>Research interests</h2></div>
+    <div class="topics">
+      <div>
+        <svg viewBox="0 0 80 46" aria-hidden="true" stroke="#00644f" fill="none"><g transform="rotate(-26 40 22)"><ellipse cx="40" cy="22" rx="9" ry="4.68"/><ellipse cx="40" cy="22" rx="18" ry="9.36"/><ellipse cx="40" cy="22" rx="27" ry="14.040000000000001"/><ellipse cx="40" cy="22" rx="36" ry="18.72"/></g><path stroke="#a35c24" stroke-width="2" d="M7 13 29 31 25 19 43 24 40 22"/></svg>
+        <h3>Large-scale optimization</h3>
+        <p>How can we solve optimization problems when the number of variables makes each iteration expensive?</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 80 46" aria-hidden="true" stroke="#00644f" fill="none"><path d="M3 40Q29 40 39 21T78 3"/><circle cx="6" cy="28" r="2" fill="#00644f" stroke="none"/><circle cx="18" cy="33" r="2" fill="#00644f" stroke="none"/><circle cx="24" cy="25" r="2" fill="#00644f" stroke="none"/><circle cx="12" cy="19" r="2" fill="#00644f" stroke="none"/><circle cx="32" cy="13" r="2" fill="#00644f" stroke="none"/><circle cx="25" cy="8" r="2" fill="#00644f" stroke="none"/><circle cx="49" cy="29" r="2" fill="#a35c24" stroke="none"/><circle cx="58" cy="17" r="2" fill="#a35c24" stroke="none"/><circle cx="62" cy="27" r="2" fill="#a35c24" stroke="none"/><circle cx="74" cy="14" r="2" fill="#a35c24" stroke="none"/><circle cx="46" cy="38" r="2" fill="#a35c24" stroke="none"/><circle cx="68" cy="34" r="2" fill="#a35c24" stroke="none"/></svg>
+        <h3>Machine learning</h3>
+        <p>How can we train models at scale while keeping their predictions reliable and easy to interpret?</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 80 46" aria-hidden="true" stroke="#00644f" fill="none"><path d="M2 23 Q22 2.6 42 42 T78 2"/><path d="M2 23 Q22 11.700000000000001 42 35 T78 9"/><path d="M2 23 Q22 20.8 42 28 T78 16"/><path d="M2 23 Q22 29.900000000000002 42 21 T78 23"/><path d="M2 23 Q22 39 42 14 T78 30"/><path d="M2 23 Q22 48.1 42 7 T78 37"/><path d="M2 23 Q22 57.2 42 0 T78 44"/><path d="M2 23 Q21 12 42 23T78 22" stroke="#a35c24" stroke-width="2"/></svg>
+        <h3>Stochastic optimal control</h3>
+        <p>How should a controller balance an immediate cost against the risk of a poor outcome later?</p>
+      </div>
+    </div>
+  </section>
 
   <section id="papers">
-    <h2>Research</h2>
-    <article id="models-got-talent">
-      <aside><strong>2025</strong>arXiv preprint</aside>
-      <div>
-        <h3><a href="https://arxiv.org/abs/2511.06157">Models Got Talent: Identifying High Performing Wearable Human Activity Recognition Models Without Training</a></h3>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected research</h2>
+        <a href="https://scholar.google.com/citations?user=RSKYm-MAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+      <article id="models-got-talent">
+        <div>
+          <p class="label">2025 · arXiv preprint</p>
+          <h3><a href="https://arxiv.org/abs/2511.06157">Models Got Talent: Identifying High Performing Wearable Human Activity Recognition Models Without Training</a></h3>
         <p class="authors"><strong>Richard Goldman</strong>, Varun Komperla, Thomas Ploetz, Harish Haresamudram</p>
-        <div class="resources">
+
+          <p>Can we tell which models will recognize human activities from wearable sensors before training them? We tested eight ways to rank models across six datasets. Training the ten highest-ranked candidates brought us within 2% of the performance we got by training all 2,000.</p>
+          <div class="links paper-links">
           <a href="https://arxiv.org/abs/2511.06157">arXiv</a>
           <a href="https://arxiv.org/pdf/2511.06157">PDF</a>
           <details>
@@ -96,25 +210,37 @@
 }</pre>
           </details>
         </div>
+
+        </div>
         <figure>
           <a href="images/models-got-talent.png">
             <img src="images/models-got-talent.png" width="2066" height="566" alt="View the full workflow for generating architectures, computing zero-cost proxies, training models and evaluating their rankings">
           </a>
+
+          <figcaption><b>Method.</b> We scored randomly generated architectures before training, then compared the rankings with their performance after training.</figcaption>
         </figure>
-      </div>
-    </article>
+      </article>
+    </div>
   </section>
 
-  <section id="projects">
-    <h2>Selected projects</h2>
-    <article>
-      <aside><strong>Co-founder</strong>Proverse</aside>
+  <section id="projects" class="wrap">
+    <div class="section-head"><h2>Selected projects</h2></div>
+    <article class="project">
       <div>
-        <h3><a href="https://scriptsolutionsgroup.com/">Proverse — Cancer Outcomes Platform</a></h3>
-        <p>I co-founded Proverse with an oncologist and led three engineers in building a mobile app for patients, a dashboard for clinicians, and a secure backend. I also worked with researchers at MD Anderson to study cancer outcomes using data reported by patients.</p>
+        <p class="label">Co-founder · Health technology</p>
+        <h3>Proverse</h3>
+        <a href="https://scriptsolutionsgroup.com/">Visit Proverse</a>
+      </div>
+      <div>
+        <p>I co-founded Proverse with an oncologist to help clinicians follow how patients are doing during cancer treatment. I led a team of three engineers building a patient app, a clinician dashboard, and a secure backend.</p>
+        <p>I also worked with researchers at MD Anderson to study cancer outcomes using data reported by patients.</p>
       </div>
     </article>
   </section>
 </main>
+<footer id="contact" class="wrap">
+  <a href="mailto:rgoldman8@gatech.edu">rgoldman8@gatech.edu</a>
+  <a href="#top">Back to top</a>
+</footer>
 </body>
 </html>
